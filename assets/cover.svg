@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="STRM-Forge cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#1f2430" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)" />
+
+  <text x="640" y="238" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="96" fill="#f0f6fc">
+    STRM-Forge
+  </text>
+
+  <text x="640" y="298" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#8b949e">
+    Un .strm que sigue funcionando cuando los demás fallan.
+  </text>
+
+  <!-- NAS (disco) -->
+  <g transform="translate(420, 420)">
+    <rect x="-46" y="-44" width="92" height="92" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5" />
+    <ellipse cx="0" cy="-14" rx="22" ry="7" fill="none" stroke="#58a6ff" stroke-width="2.5" />
+    <path d="M-22 -14 v20 c0 4 10 7 22 7 s22 -3 22 -7 v-20" fill="none" stroke="#58a6ff" stroke-width="2.5" />
+    <path d="M-22 -4 c0 4 10 7 22 7 s22 -3 22 -7" fill="none" stroke="#58a6ff" stroke-width="2" />
+    <text x="0" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#8b949e">NAS</text>
+  </g>
+
+  <!-- Cloud (nube) -->
+  <g transform="translate(640, 420)">
+    <rect x="-46" y="-44" width="92" height="92" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5" />
+    <path d="M-16 14 h34 a12 12 0 0 0 2 -23.8 a16 16 0 0 0 -30.6 -3 a11 11 0 0 0 -5.4 26.8 z" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="0" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#8b949e">Cloud</text>
+  </g>
+
+  <!-- Debrid (rayo) -->
+  <g transform="translate(860, 420)">
+    <rect x="-46" y="-44" width="92" height="92" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5" />
+    <path d="M3 -24 L-16 2 L-2 2 L-5 24 L16 -2 L2 -2 Z" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="0" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#8b949e">Debrid</text>
+  </g>
+</svg>
