@@ -1,0 +1,54 @@
+services:
+  strm-forge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: strm-forge:fase0
+    container_name: strm-forge
+    restart: unless-stopped
+    read_only: true
+    cap_add:
+      - NET_BIND_SERVICE
+    tmpfs:
+      - /tmp:size=64M,noexec,nosuid
+    ports:
+      - "80:80"
+      - "443:443"
+    expose:
+      - "8080"
+    networks:
+      - media-net
+    environment:
+      STRM_PUBLIC_URL: "${STRM_PUBLIC_URL:?Define STRM_PUBLIC_URL en .env}"
+      STRM_ACME_EMAIL: "${STRM_ACME_EMAIL:-admin@midominio.dev}"
+      STRM_ENABLE_CADDY: "${STRM_ENABLE_CADDY:-false}"
+      STRM_INTERNAL_LISTEN: "127.0.0.1:8080"
+      STRM_TRUSTED_PROXIES: "127.0.0.1/32"
+
+      STRM_DB_PATH: "/data/strm-forge.db"
+      STRM_MASTER_KEY: "${STRM_MASTER_KEY:?Ejecuta: openssl rand -base64 32}"
+      STRM_RESOLVE_ACTIVE_KID: "v1"
+      STRM_RESOLVE_SIGNING_KEYS: "v1:${STRM_SIG_V1:?Ejecuta: openssl rand -base64 32}"
+      STRM_LAN_SUBNETS: "192.168.0.0/16,10.0.0.0/8,172.16.0.0/12"
+
+      STRM_PROXY_MAX_BANDWIDTH: "150Mbps"
+      STRM_MEDIA_WATCH_DIR: "/media"
+      STRM_OUTPUT_DIR: "/strm-output"
+      STRM_PROBER_INTERVAL: "20s"
+      STRM_DECISION_CACHE_TTL: "30s"
+    volumes:
+      - strm_data:/data
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/strm-forge", "--healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  media-net:
+    name: media-net
+    driver: bridge
+
+volumes:
+  strm_data:
